@@ -3,6 +3,7 @@
     "version": "0.0.1",
     "private": true,
     "description": "The app shell for installable web apps: tokens, a frame, a settings page, theme, new-build updates and the install pieces.",
+    "license": "MIT",
     "type": "module",
     "exports": {
         ".": {
