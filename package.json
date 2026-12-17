@@ -1,0 +1,16 @@
+{
+    "name": "appwand-workspace",
+    "private": true,
+    "type": "module",
+    "workspaces": [
+        "packages/appwand",
+        "starter"
+    ],
+    "scripts": {
+        "build": "npm run build -w appwand && npm run build -w appwand-starter",
+        "typecheck": "npm run typecheck -w appwand && npm run typecheck -w appwand-starter",
+        "test": "npm test -w appwand && npm test -w appwand-starter",
+        "dev": "npm run build -w appwand && npm run dev -w appwand-starter",
+        "check": "npm run build && npm run check -w appwand-starter"
+    }
+}
