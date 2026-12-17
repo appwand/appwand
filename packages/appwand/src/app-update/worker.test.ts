@@ -83,6 +83,18 @@ describe('worker', () =>
         expect(stop).toBeTypeOf('function');
     });
 
+    it('does not count the first worker taking the page that registered it', () =>
+    {
+        const fake = container(undefined, null);
+        const found = vi.fn();
+        workerCheck({ container: fake }).watch?.(found);
+        const dispatch = (fake as unknown as { dispatch: (type: string) => void }).dispatch;
+        dispatch('controllerchange');
+        expect(found).not.toHaveBeenCalled();
+        dispatch('controllerchange');
+        expect(found).toHaveBeenCalledOnce();
+    });
+
     it('registers the worker at the base, and survives a failure', async () =>
     {
         const fake = container(undefined);

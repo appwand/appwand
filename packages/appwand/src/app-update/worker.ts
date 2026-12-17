@@ -90,7 +90,7 @@ function installed(worker: ServiceWorker): Promise<void>
 
 /**
  * The new-build check for an app with a service worker. A new build that another window takes counts as found too,
- * since its worker now serves this page.
+ * since its worker now serves this page. The first worker of an app, which takes the page that registered it, doesn't.
  */
 export function workerCheck(options: WorkerOptions = {}): NewBuildCheck
 {
@@ -101,7 +101,14 @@ export function workerCheck(options: WorkerOptions = {}): NewBuildCheck
         takeNewBuild: () => takeNewBuild(container, reload),
         watch: (found) =>
         {
-            const handle = (): void => found();
+            // The first worker takes a page no worker served (`clients.claim()`), which is no new build: only a page
+            // that already had a worker counts when another takes over.
+            let served = container?.controller != null;
+            const handle = (): void =>
+            {
+                if (served) found();
+                served = true;
+            };
             container?.addEventListener('controllerchange', handle);
             return () => container?.removeEventListener('controllerchange', handle);
         },

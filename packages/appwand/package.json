@@ -4,10 +4,6 @@
     "private": true,
     "description": "The app shell for installable web apps: tokens, a frame, a settings page, theme, new-build updates and the install pieces.",
     "type": "module",
-    "sideEffects": [
-        "**/*.css",
-        "./dist/components/*.js"
-    ],
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",

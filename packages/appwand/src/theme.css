@@ -1,3 +1,7 @@
+/* Relayout's stylesheet comes with the tokens: its custom properties (the sizes and the colours) reach into every shadow
+   root, where `<rl-div>` lays out the shell's parts and the app's. It styles nothing until an element has an rl- class. */
+@import '@relayoutui/relayout/relayout.css';
+
 /* ── Appwand tokens ───────────────────────────────────────────────────────────
    The neutrals of the shell, in two sets: one OKLCH hue, 258, in both, and the three text tiers set by contrast
    against --bg, not by eye:
