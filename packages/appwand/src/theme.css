@@ -1,0 +1,102 @@
+/* ── Appwand tokens ───────────────────────────────────────────────────────────
+   The neutrals of the shell, in two sets: one OKLCH hue, 258, in both, and the three text tiers set by contrast
+   against --bg, not by eye:
+
+       text 16:1 · muted 7:1 · subtle 4.6:1
+
+   Light is the default. `data-theme="dark"` on <html> swaps the set: theme.ts puts it there, from the user's
+   pick or else from the system, and the generated theme-init.js does the same before the first paint.
+
+   The brand colour roles (--brand, --brand-on, --brand-text) are not here. They come from the app's brand file,
+   which the Vite plugin writes out as appwand-brand.css and links in <head>, so there is one place to set them
+   and the HTML, the manifest and the stylesheet all agree.
+
+   Elevation runs toward light in both themes: a card is lighter than the page, so on a dark ground it reads as
+   raised and not as a hole. The header and the rail are the frame the page sits in, and take --chrome.
+
+   Custom properties inherit through shadow roots, so every component reads these directly. */
+:root {
+    color-scheme: light;
+    --bg: #f5f8fb;
+    --bg-elev: #ffffff;
+    --bg-sunken: #f2f4f8;
+    --chrome: var(--bg-elev);
+    --border: #cdd1d7;
+    /* One step off --border: the edge of a control under the pointer. */
+    --border-strong: #bfc6d1;
+    --text: #141619;
+    --text-muted: #4e5258;
+    --text-subtle: #6a6e74;
+
+    /* The red of a destructive fill, and the label on it. */
+    --danger: oklch(0.577 0.215 27);
+    --danger-on: #ffffff;
+    --success: oklch(58% 0.12 155);
+    /* The amber fill of a button that does something drastic but not final, and the dark label on it. */
+    --warning: #ea580c;
+    --warning-on: #141619;
+
+    /* A box that warns: amber, in a tint of the page in dark. */
+    --notice-text: #92400e;
+    --notice-bg: #fef3c7;
+    --notice-border: #fbbf24;
+
+    --shadow-card: 0 4px 24px -4px rgba(0, 0, 0, 0.06), 0 1px 4px -1px rgba(0, 0, 0, 0.04);
+    --shadow-dialog: 0 12px 48px -12px rgba(0, 0, 0, 0.4);
+    --scrim: rgba(0, 0, 0, 0.45);
+
+    --radius-sm: 8px;
+    --radius-lg: 12px;
+}
+
+[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #171a1f;
+    --bg-elev: #23262b;
+    --bg-sunken: #2a2e33;
+    /* Sunk below the page, as on GitHub. */
+    --chrome: #0b0d12;
+    --border: #2f3339;
+    --border-strong: #41474f;
+    --text: #eceff3;
+    --text-muted: #989da4;
+    --text-subtle: #797d83;
+
+    --danger: oklch(0.68 0.18 27);
+    --danger-on: #141619;
+    --notice-text: #fde68a;
+    --notice-bg: color-mix(in srgb, #fbbf24 14%, var(--bg-elev));
+    --notice-border: color-mix(in srgb, #fbbf24 40%, var(--bg-elev));
+
+    --shadow-card: 0 4px 24px -4px rgba(0, 0, 0, 0.4), 0 1px 4px -1px rgba(0, 0, 0, 0.2);
+    --scrim: rgba(0, 0, 0, 0.6);
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* The page is locked: the frame is the whole window and never scrolls, and each section scrolls inside it. So
+   neither the page nor the elastic edge of iOS moves, and nothing slides under the header or the bar of tabs.
+   --appwand-app-height is set by fitViewport() where the window's height needs a fix (an iPhone's home screen). */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: var(--bg);
+    color: var(--text);
+}
+body {
+    height: var(--appwand-app-height, 100%);
+    font-family: var(--rl-font-sans, system-ui, -apple-system, 'Segoe UI', sans-serif);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; }
+/* No pinch zoom: a touch may only pan and scroll, on every element of the page. The components carry the same rule in
+   their shadow roots, where this one doesn't reach; touch.ts says why. */
+* { touch-action: pan-x pan-y; }
