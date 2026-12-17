@@ -1,0 +1,6 @@
+/* The app's own styles. The shell's tokens (theme.css) and the brand colour roles (the generated appwand-brand.css)
+   are already on the page; read them as var(--bg), var(--text), var(--brand) and the rest. */
+starter-app {
+    display: block;
+    height: 100%;
+}

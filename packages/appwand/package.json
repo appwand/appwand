@@ -1,0 +1,55 @@
+{
+    "name": "appwand",
+    "version": "0.0.1",
+    "private": true,
+    "description": "The app shell for installable web apps: tokens, a frame, a settings page, theme, new-build updates and the install pieces.",
+    "license": "MIT",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./theme.css": "./src/theme.css",
+        "./vite": {
+            "types": "./dist/vite/index.d.ts",
+            "import": "./dist/vite/index.js"
+        },
+        "./client": {
+            "types": "./client.d.ts"
+        }
+    },
+    "bin": {
+        "appwand-icons": "./scripts/build-icons.mjs"
+    },
+    "files": [
+        "dist",
+        "src/*.css",
+        "scripts",
+        "client.d.ts"
+    ],
+    "scripts": {
+        "build": "tsc -p tsconfig.build.json",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run"
+    },
+    "peerDependencies": {
+        "@relayoutui/relayout": ">=0.8.2 <1",
+        "lit": "^3.0.0",
+        "vite": "^7.0.0"
+    },
+    "peerDependenciesMeta": {
+        "vite": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@relayoutui/relayout": "^0.8.2",
+        "@types/node": "^24.0.0",
+        "jsdom": "^31.3.0",
+        "lit": "^3.3.3",
+        "typescript": "^5.9.3",
+        "vite": "^7.3.8",
+        "vitest": "^5.1.2"
+    }
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <!-- viewport-fit=cover lets the frame run under the notch and the home bar and pad itself with the safe area;
+             maximum-scale=1.0 keeps Android and iOS from zooming (touch.ts says why). -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+        <title>%APP_NAME%</title>
+        <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+        <!-- Appwand adds the rest of the head from src/brand.ts: the theme-color, the manifest, the icons, the brand
+             stylesheet and the script that sets the theme before first paint. -->
+        <script type="module" src="/src/main.ts"></script>
+    </head>
+    <body>
+        <starter-app></starter-app>
+    </body>
+</html>
