@@ -8,7 +8,7 @@ import '@relayoutui/relayout';
 export class ItemView extends LitElement
 {
     static override styles = [touchStyles, css`
-        :host { display: block; min-height: 0; overflow-y: auto; }
+        :host { display: block; }
         h1, p { margin: 0; }
         h1 { font-size: 1.5rem; }
         p { color: var(--text-muted); }

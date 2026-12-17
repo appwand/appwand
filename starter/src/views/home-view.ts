@@ -9,7 +9,7 @@ import { LIST, SETTINGS } from '../router.js';
 export class HomeView extends LitElement
 {
     static override styles = [touchStyles, css`
-        :host { display: block; min-height: 0; overflow-y: auto; }
+        :host { display: block; }
         h1, h2, p { margin: 0; }
         h1 { font-size: 1.5rem; }
         h2 { font-size: 1rem; }

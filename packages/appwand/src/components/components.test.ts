@@ -161,6 +161,15 @@ describe('components', () =>
             expect(root.querySelector('.bar a.icon-btn')?.getAttribute('aria-label')).toBe('Settings, a new version is available');
         });
 
+        it('holds the open section in an area that scrolls, in both layouts', async () =>
+        {
+            const frame = await mount<Frame>('appwand-frame');
+            expect(frame.shadowRoot?.querySelectorAll('.content > slot:not([name])')).toHaveLength(1);
+            media.setMatches(COMPACT_QUERY, true);
+            await frame.updateComplete;
+            expect(frame.shadowRoot?.querySelectorAll('.content > slot:not([name])')).toHaveLength(1);
+        });
+
         it('shows the offline notice with the app\'s words', async () =>
         {
             const frame = await mount<Frame>('appwand-frame', (element) =>

@@ -52,7 +52,7 @@ export interface FrameSettings
 }
 
 /**
- * What the app sits in, filled with its `sections`. The frame is the whole window and never scrolls: each section
+ * What the app sits in, filled with its `sections`. The frame is the whole window and never scrolls: the open section
  * scrolls inside it, so nothing slides under the header or the bar of tabs.
  *
  * A header runs across the top of both layouts, with the app's brand at its left and Settings at its right. On a
@@ -118,6 +118,17 @@ export class Frame extends LitElement
         .icon-btn:focus-visible, .rail-item:focus-visible, .tab:focus-visible {
             outline: 2px solid var(--brand);
             outline-offset: 2px;
+        }
+
+        /* ── The open section ──
+           It scrolls here, inside the frame, so the page never does. A section that fits never scrolls; one that has
+           scroll areas of its own sets height: 100% and keeps its header and its footer in place. */
+        .content {
+            flex: 1 1 0;
+            min-width: 0;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         /* ── The rail of sections ── */
@@ -309,7 +320,7 @@ export class Frame extends LitElement
                     <nav class="rail" aria-label="Sections">
                         <rl-div class="rl-column rl-align-center rl-gap-xs">${this.sections.map((section) => this._renderRailItem(section))}</rl-div>
                     </nav>
-                    <rl-div class="rl-column rl-width-fill rl-height-fill"><slot></slot></rl-div>
+                    <div class="content"><slot></slot></div>
                 </rl-div>
             </rl-div>
         `;
@@ -340,7 +351,7 @@ export class Frame extends LitElement
                     ${this._renderSettings()}
                 </rl-div>
                 <appwand-offline-notice message=${this.offlineMessage}></appwand-offline-notice>
-                <rl-div class="rl-column rl-height-fill"><slot></slot></rl-div>
+                <div class="content"><slot></slot></div>
                 <nav class="tabs" aria-label="Sections">
                     <rl-div class="rl-row rl-nowrap">${this.sections.slice(0, MAX_TABS).map((tab) => this._renderTab(tab))}</rl-div>
                 </nav>

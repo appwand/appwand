@@ -52,8 +52,6 @@ export class SettingsPage extends LitElement
         *, *::before, *::after { box-sizing: border-box; }
         :host {
             display: block;
-            min-height: 0;
-            overflow-y: auto;
             background: var(--bg);
             color: var(--text);
         }

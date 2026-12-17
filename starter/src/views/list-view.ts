@@ -12,7 +12,7 @@ export const ITEM_COUNT = 30;
 export class ListView extends LitElement
 {
     static override styles = [touchStyles, css`
-        :host { display: block; min-height: 0; overflow-y: auto; }
+        :host { display: block; }
         ul { margin: 0; padding: 0; list-style: none; }
         a {
             display: block;
